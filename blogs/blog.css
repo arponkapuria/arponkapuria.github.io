@@ -59,7 +59,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-serif);
-  font-size: 17px;
+  font-size: 1rem;
   line-height: 1.55;
   letter-spacing: 0.02px;
   -webkit-font-smoothing: antialiased;
@@ -184,7 +184,7 @@ a:hover { color: var(--accent); text-decoration: underline; }
 }
 .article-description {
   color: var(--text-soft);
-  font-size: 17px;
+  font-size: 1rem;
   margin: 0 0 1.2rem;
   /* font-style: italic; */
 }
@@ -198,7 +198,7 @@ a:hover { color: var(--accent); text-decoration: underline; }
 
 /* ---------- Markdown body ---------- */
 .markdown-body h2 {
-  font-size: 1.65rem;
+  font-size: 1.6rem;
   margin: 2.5rem 0 1rem;
   font-weight: 700;
   scroll-margin-top: 1.5rem;
@@ -206,15 +206,20 @@ a:hover { color: var(--accent); text-decoration: underline; }
 .markdown-body h3 {
   font-size: 1.4rem;
   margin: 2rem 0 .7rem;
-  font-weight: 700;
+  font-weight: 650;
   scroll-margin-top: 1.5rem;
 }
 .markdown-body h4 {
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   margin: 1.5rem 0 .5rem;
-  font-weight: 700;
+  font-weight: 650;
 }
-.markdown-body p { margin: .6rem 0;}
+.markdown-body h5 {
+  font-size: 1.15rem;
+  margin: 1.5rem 0 .5rem;
+  font-weight: 650;
+}
+.markdown-body p { margin: .6rem 0; }
 .markdown-body ul, .markdown-body ol { margin: .9rem 0; padding-left: 2rem; }
 .markdown-body li { margin: .35rem 0; }
 .markdown-body li > ul, .markdown-body li > ol { margin: .35rem 0; }
