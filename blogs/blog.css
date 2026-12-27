@@ -215,7 +215,7 @@ a:hover { color: var(--accent); text-decoration: underline; }
   font-weight: 650;
 }
 .markdown-body h5 {
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   margin: 1.5rem 0 .5rem;
   font-weight: 650;
 }
@@ -488,8 +488,9 @@ a:hover { color: var(--accent); text-decoration: underline; }
   .article-description { font-size: 1rem; }
   .article-meta { font-size: .75rem; }
   .markdown-body h2 { font-size: 1.35rem; }
-  .markdown-body h3 { font-size: 1.1rem; }
-  .markdown-body h4 { font-size: 1rem; }
+  .markdown-body h3 { font-size: 1.2rem; }
+  .markdown-body h4 { font-size: 1.1rem; }
+  .markdown-body h5 { font-size: 1rem;}
   .code-block { border-radius: 8px; }
   .code-block pre { padding: .9rem .85rem; }
   .code-lang { font-size: .68rem; }

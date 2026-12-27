@@ -258,11 +258,11 @@ We will use 64 layers for this calculation (Kimi K2 has 61).
 - One layer, cut into 25 slices of 1.25 GB, one slice for each GPU.
 - All 25 GPUs read at the same time: 25 x 3.35 = 83.75 TB/s.
 
-#### Memory bandwidth
+##### Memory bandwidth
 
 Because all 25 GPUs read their pieces in parallel, you get 25 × 3.35 = 83.75 TB/s. Reading 2 TB still takes only 24 ms, which keeps time per token low.
 
-#### Row split and Column split
+##### Row split and Column split
 
 Say a matrix `W` multiplies a vector `x`. You can cut `W` by rows or by columns.
 
@@ -271,7 +271,7 @@ Say a matrix `W` multiplies a vector `x`. You can cut `W` by rows or by columns.
 - **Row split:** each GPU calculates some complete output numbers. The system puts the parts together (concatenation).
 - **Column split:** each GPU calculates a partial value for all output numbers. The system adds the partial values.
 
-#### What production systems use and why?
+##### What production systems use and why?
 
 Production systems use the column-wise split. The naming gets confusing here, because an MLP block has two steps:
 
@@ -284,11 +284,11 @@ Production systems use the column-wise split. The naming gets confusing here, be
 > 
 > It's because of Communication. This pairing needs only one sum for the whole MLP block. If you split each step independently, the GPUs would have to exchange data twice.
 
-#### Attention heads
+##### Attention heads
 
 Splitting attention is easy in MHA, because each head has its own weight matrices. With 64 heads on 25 GPUs, 14 GPUs get 3 heads and 11 get 2 (14 × 3 + 11 × 2 = 64). MLA complicates this because the heads share the latent vector. In practice, systems use GPU counts that divide 64 evenly, such as 8.
 
-#### Number of all-reduce operations
+##### Number of all-reduce operations
 
 An **all-reduce** adds up the partial results from all GPUs and gives every GPU the total.
 
@@ -499,7 +499,7 @@ So the scheduler admits 107 chats, not 113.
 
 If you’ve ever seen a “server is busy” message, it might have come from this layer.
 
-### Prefill Decode Disaggregation
+### Prefill/Decode Disaggregation
 
 The two phases want such different things, large systems split GPUs into a **prefill pool** and a **decode pool**.
 
